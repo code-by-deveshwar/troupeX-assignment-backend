@@ -1,20 +1,22 @@
+// models/User.js
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
+const userSchema = new mongoose.Schema(
+  {
+    identifier: {
+      type: String,
+      required: true,
+      unique: true, // email or phone
+      index: true,
+    },
+    name: { type: String, default: "" },
+    headline: { type: String, default: "" },
+    skills: { type: [String], default: [] },
+    location: { type: String, default: "" },
+    avatarURL: { type: String, default: "" },
   },
-  email: {
-    type: String,
-    unique: true,
-    required: true,
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+  { timestamps: true }
+);
 
 const User = mongoose.model("User", userSchema);
 
