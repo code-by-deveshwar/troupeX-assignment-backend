@@ -9,6 +9,9 @@ import authRoutes from "./src/routes/authRoutes.js";
 import postRoutes from "./src/routes/postRoutes.js";
 import jobRoutes from "./src/routes/jobRoutes.js";
 import applicationRoutes from "./src/routes/applicationRoutes.js";
+import { requestLogger } from "./src/middlewares/loggerMiddleware.js";
+import userRoutes from "./src/routes/userRoutes.js";
+
 
 
 dotenv.config();
@@ -20,6 +23,8 @@ const app = express();
 app.use(express.json());
 //app.use(cors());
 app.use(morgan("dev")); // logs method, url, status
+// ✅ Use logger
+app.use(requestLogger);
 
 // Custom logger for debugging each API call
 app.use((req, res, next) => {
@@ -37,6 +42,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/applications", applicationRoutes);
+app.use("/api/users", userRoutes);
 
 // Catch-all route (404)
 app.use((req, res) => {

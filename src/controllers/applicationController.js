@@ -36,15 +36,13 @@ export const applyToJob = async (req, res, next) => {
 
 export const getMyApplications = async (req, res, next) => {
   try {
-    const userId = req.user.id;
-
-    const applications = await Application.find({ userId })
-      .populate("jobId", "title company location payMin payMax description");
+    const applications = await Application.find({ userId: req.user.id })
+      .populate("jobId", "title company location payMin payMax") // ✅ populate job info
+      .sort({ createdAt: -1 });
 
     const formatted = applications.map((app) => ({
       id: app._id,
-      status: app.status,
-      appliedAt: app.createdAt,
+      createdAt: app.createdAt,
       job: {
         id: app.jobId._id,
         title: app.jobId.title,
@@ -52,11 +50,10 @@ export const getMyApplications = async (req, res, next) => {
         location: app.jobId.location,
         payMin: app.jobId.payMin,
         payMax: app.jobId.payMax,
-        description: app.jobId.description,
       },
     }));
 
-    res.json({ count: formatted.length, applications: formatted });
+    res.json({ applications: formatted });
   } catch (err) {
     next(err);
   }
